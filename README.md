@@ -7,7 +7,7 @@ Personal agent skills, plus an inventory of external skills installed locally.
 | Skill | Description |
 | --- | --- |
 | [`architect`](architect/SKILL.md) | Design or review repository-grounded software architecture, with an explicit approval gate before implementation. |
-| [`arena`](arena/SKILL.md) | Compare independent parallel candidates and combine their strongest parts. |
+| [`arena`](arena/SKILL.md) | Compare independent parallel candidates and combine their strongest parts. Adapted from [`backnotprop/pstack`](https://github.com/backnotprop/pstack) only to match my Pi setup. |
 | [`ati`](ati/SKILL.md) | Align on behavior, edge cases, and success criteria before implementation; check assumptions early and verify independently. |
 | [`bug-diagnosis-retrospective`](bug-diagnosis-retrospective/SKILL.md) | Diagnose and reproduce bugs, seek fix approval, and retrospect on automated prevention. |
 | [`changelog`](changelog/SKILL.md) | Create or update a changelog using Keep a Changelog. Use when asked to record notable changes, prepare a changelog for a release, or reconstruct release history. |
@@ -19,7 +19,7 @@ Personal agent skills, plus an inventory of external skills installed locally.
 | [`meeting-notes`](meeting-notes/SKILL.md) | Generate structured meeting notes from agendas, transcripts, rough notes, or meeting summaries. Use when the user asks to create, organize, clean up, or format meeting notes. |
 | [`obsidian-writing`](obsidian-writing/SKILL.md) | Write and maintain notes in the user's local Obsidian vault. Use when a task targets an Obsidian note, daily note, vault task, property, tag, wikilink, or folder. |
 | [`ponytail`](ponytail/SKILL.md) | Runs a terse pre-code minimalism check -- delete, stdlib, native platform, installed dependency, one-liner, then minimum custom code. Use when writing code, planning implementation, reviewing code, reducing code, or when user says ponytail. |
-| [`swarm`](swarm/SKILL.md) | Execute parallel software engineering work and consolidate verified results. |
+| [`swarm`](swarm/SKILL.md) | Execute parallel software engineering work and consolidate verified results. Adapted from [`backnotprop/pstack`](https://github.com/backnotprop/pstack) only to match my Pi setup. |
 | [`writing-tickets`](writing-tickets/SKILL.md) | Draft or refine bugs, feature suggestions, and chores with concise prose and useful visuals. Confirm the draft and destination before publishing. |
 
 ## Deprecated skills
