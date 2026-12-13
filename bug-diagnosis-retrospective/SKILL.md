@@ -1,30 +1,38 @@
 ---
 name: bug-diagnosis-retrospective
-description: Diagnose and reproduce reported software bugs or unexpected behavior, seek approval for a fix, and retrospect on automated prevention.
+description: Diagnose and reproduce reported software bugs or unexpected behavior, show and apply the smallest fix once the cause is confirmed, and retrospect on automated prevention.
 ---
 
 # Bug diagnosis and retrospective
 
 ## 1. Diagnose
 
-Trace the reported behavior through the relevant code and callers. Reproduce the failure with the smallest practical check, recording the inputs, environment, expected and actual behavior. Use temporary artifacts only; leave project files unchanged before fix-plan approval. Obtain explicit approval before destructive actions or actions with external side effects.
+Use temporary artifacts during diagnosis. Leave project files unchanged until you confirm the cause. Get explicit approval for destructive actions or external side effects.
 
-Test competing explanations with safe checks until the evidence supports a cause or further investigation is blocked. If reproduction fails, report what was tried and offer evidence-based next steps: request missing information or seek approval for a clearly labeled best-effort fix with an alternative verification plan. Do not present an unverified cause as fact.
+Reproduce the bug through the reported interface. Record the smallest trigger, environment, expected and actual results. If intermittent, isolate the trigger or trace runtime state.
 
-## 2. Propose and wait
+Trace callers and regression history. List competing causes. Choose the probe that best separates them, observe runtime state, and repeat until you confirm the first wrong decision or hit a blocker. Was the state valid? If so, handle it where it failed. If not, fix its producer rather than masking it downstream. Search for the same fault elsewhere.
 
-Present the reproduction and evidence, root cause and uncertainty, affected scope, proposed fix, regression and verification checks, and risks. Ask for approval of the fix plan and wait. If implementation later requires a materially different approach or scope, present the change and obtain approval again.
+## 2. Show the fix and proceed
+
+Once the cause is confirmed, show the decisive evidence and the smallest proposed code diff in chat. Note risks and how you'll verify it. Proceed immediately without waiting for approval.
+
+If the cause remains uncertain, report what you tried and what evidence is missing. Ask for specific input rather than patching a guess.
 
 ## 3. Fix and verify
 
-Implement the approved plan. Add a targeted automated regression test when feasible; otherwise explain the limitation and use the best available verification. Where practical, demonstrate that the regression check fails on the bug and passes with the fix. Run the relevant checks and report their results or blockers.
+When feasible, run a focused behavioral regression test before the fix and confirm it fails for the right reason. Otherwise explain why. Apply the smallest correction. If evidence changes the diagnosis, return to step 1. Remove your temporary probes and edits based on disproved hypotheses.
+
+Rerun the original trigger through the same interface, the regression test and relevant checks. Report the cause and fix with brief, redacted before/after output. A passing unit test alone cannot confirm a user-facing fix. Mark blocked or inconclusive checks explicitly. Leave the fix and regression test uncommitted for review. Offer to keep or revert them; if asked to revert, undo only your changes.
 
 ## 4. Retrospect
 
-For the reported bug, trace the relevant tests, CI configuration, rules and instructions, and other available evidence. Identify a specific automated check that could have detected it, the earliest practical lifecycle stage to run it, and why the existing safeguards did not catch it. Consider local development, CI, review, deployment and production monitoring where relevant. Separate observed gaps from hypotheses; state what remains unknown rather than inventing a cause.
+Why did this escape? Check relevant tests, CI, rules, review history and production signals. Separate observed gaps from unknowns. Look for prior examples before calling a pattern recurrent. If diagnosis was costly, name a cheap signal that would have exposed the decisive fact.
 
-Rank actionable prevention recommendations by value and trade-offs, including when each would run and how it would detect the bug. Distinguish the fix's regression test from potential earlier or broader safeguards. Report findings in the conversation and ask for separate approval before changing prevention safeguards.
+Distinguish the regression test from broader prevention. Identify the earliest practical automated check and how it catches this bug. Rank options by benefit and cost: eliminate the invalid state by design, then consider types, actionable lint, or behavioral tests. Reserve prose for judgment calls. Explain why stronger options don't fit.
+
+Report findings in chat and ask separately before changing safeguards.
 
 ## 5. Apply approved prevention
 
-If the user approves a recommendation, implement only the approved safeguards and verify them. Where feasible, demonstrate that the check detects the original bug. Report the changes, checks and any remaining limitations.
+Implement only approved safeguards. Where feasible, show the same check rejecting the original fault and accepting the fix. Report results and limits.

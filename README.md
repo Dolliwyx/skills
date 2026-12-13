@@ -9,7 +9,7 @@ Personal agent skills, plus an inventory of external skills installed locally.
 | [`architect`](architect/SKILL.md) | Design or review repository-grounded software architecture, with an explicit approval gate before implementation. |
 | [`arena`](arena/SKILL.md) | Compare independent parallel candidates and combine their strongest parts. Adapted from [`backnotprop/pstack`](https://github.com/backnotprop/pstack) only to match my Pi setup. |
 | [`ati`](ati/SKILL.md) | Align on behavior, edge cases, and success criteria before implementation; check assumptions early and verify independently. |
-| [`bug-diagnosis-retrospective`](bug-diagnosis-retrospective/SKILL.md) | Diagnose and reproduce bugs, seek fix approval, and retrospect on automated prevention. |
+| [`bug-diagnosis-retrospective`](bug-diagnosis-retrospective/SKILL.md) | Confirm the cause, show and apply the smallest fix, then review how to prevent recurrence. |
 | [`changelog`](changelog/SKILL.md) | Create or update a changelog using Keep a Changelog. Use when asked to record notable changes, prepare a changelog for a release, or reconstruct release history. |
 | [`commit`](commit/SKILL.md) | Create Conventional Commits or draft commit messages with motivation-focused bodies. |
 | [`create-subagents`](create-subagents/SKILL.md) | Create or configure custom agents for pi-subagents, including updates to existing agents and overrides of bundled agents. |
