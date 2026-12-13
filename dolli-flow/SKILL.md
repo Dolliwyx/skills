@@ -46,7 +46,7 @@ Judge complexity by risk, not file count. Make low-risk mechanical edits directl
 
 For non-trivial implementation, own the design and acceptance checks. Name the data shape, its owner and affected boundaries before dispatch. Prefer the smallest change that satisfies the contract.
 
-- Use Pi’s `Agent` with configured defaults. Delegate even a tightly coupled change to one worker. Resolve shared interfaces first and give independent workers disjoint files. Pi commits worktree changes automatically, so use worktree isolation only with explicit commit authorization. Reserve arena and swarm for explicit requests.
+- For every Pi `Agent` call, default to `model: "openai-codex/gpt-6.2-sol"` and `thinking: "high"`. Honor explicit user overrides for either setting. Delegate even a tightly coupled change to one worker. Resolve shared interfaces first and give independent workers disjoint files. Pi commits worktree changes automatically, so use worktree isolation only with explicit commit authorization. Reserve arena and swarm for explicit requests.
 - Give each worker the goal, decisions, relevant paths, owned changes, exclusions, acceptance criteria and checks. Include the retry rule below in every brief. Require direct execution without further delegation, preservation of unrelated edits, and a report of changed files, evidence, failed attempts with their premises, and blockers. Keep approval and external actions with the coordinator.
 - If no eligible worker is available, say why and implement locally within the same scope.
 
