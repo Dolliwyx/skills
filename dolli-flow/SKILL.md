@@ -24,15 +24,21 @@ Before working, read the matching playbook relative to this skill. Skip routing 
 | Improve a measured cost, such as latency or memory use | [Performance](playbooks/performance.md) |
 | Resolve a choice with a throwaway experiment | [Prototype](playbooks/prototype.md) |
 
-For mixed requests, choose the primary outcome and include the other relevant checks. For unrelated work, follow normal project instructions. Even a one-line bug fix needs plan approval.
+For mixed requests, follow the primary playbook and include other relevant checks.
 
 ## Ground the task
 
 For non-trivial work, open with the goal and first check. Use `TaskCreate` for playbook steps before starting them and `TaskUpdate` at milestones when available. Report decisions, meaningful progress and blockers rather than every action.
 
-Inspect workspace changes, local instructions, relevant code, callers and tests. Define observable success. Settle factual questions with the cheapest safe check. For unresolved product tradeoffs, offer a recommendation and ask. Continue independent work while waiting.
+Inspect workspace changes, local instructions, code, callers and tests. Define observable success. Check facts directly and choose safe defaults.
 
-Proceed with requested reversible local work within scope. Pause for bug-fix approval or material scope changes. Require separate authorization for commits, publishing, merges, destructive operations and consequential external actions.
+## Keep changes reversible
+
+Proceed without prompting for requested, reversible local work, including bug fixes, retries and changes of approach within scope.
+
+Before editing or delegating, record the baseline: use the current commit for clean tracked files, privately back up modified, untracked or non-Git files, and note which paths are new. Extend coverage before touching more files. Undo only task changes, preserving prior and later work.
+
+Ask before expanding scope or proceeding without a safe undo. Commits, publishing, merges, destructive operations and consequential external actions need explicit authorization. Don't ask twice for the same authorization. Group blocking questions with recommendations and continue independent work.
 
 ## Coordinate implementation
 
@@ -48,4 +54,4 @@ For non-trivial implementation, own the design and acceptance checks. Name the d
 
 Inspect the actual diff and run the playbook’s checks on the integrated result yourself. Worker reports are not proof. Return a failing case to the responsible worker with the observed evidence. After two failed fixes based on the same premise, test that premise before another attempt.
 
-Report the outcome, changed paths if any, evidence and remaining uncertainty. Distinguish blocked or inconclusive checks from passes.
+Verify the undo path against the baseline. Report the outcome, changed paths, how to undo just these edits (including backup locations), evidence and uncertainty. Distinguish blocked or inconclusive checks from passes.
