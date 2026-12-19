@@ -7,7 +7,7 @@ Personal agent skills, plus an inventory of external skills installed locally.
 | Skill | Description |
 | --- | --- |
 | [`architect`](architect/SKILL.md) | Design or review repository-grounded software architecture, with an explicit approval gate before implementation. |
-| [`arena`](arena/SKILL.md) | Compare independent parallel candidates and combine their strongest parts. Adapted from [`backnotprop/pstack`](https://github.com/backnotprop/pstack) only to match my Pi setup. |
+| [`arena`](arena/SKILL.md) | Compare independent parallel candidates and combine their strongest parts. Adapted from [`backnotprop/pstack`](https://github.com/backnotprop/pstack) for Codex. |
 | [`ati`](ati/SKILL.md) | Align on behavior, edge cases, and success criteria before implementation; check assumptions early and verify independently. |
 | [`bug-diagnosis-retrospective`](bug-diagnosis-retrospective/SKILL.md) | Confirm the cause, show and apply the smallest fix, then review how to prevent recurrence. |
 | [`changelog`](changelog/SKILL.md) | Create or update a changelog using Keep a Changelog. Use when asked to record notable changes, prepare a changelog for a release, or reconstruct release history. |
@@ -18,9 +18,10 @@ Personal agent skills, plus an inventory of external skills installed locally.
 | [`implement`](implement/SKILL.md) | Execute the session's existing plan by delegating independent work to leaf subagents, integrating changes, and verifying the result. |
 | [`implementation-notes`](implementation-notes/SKILL.md) | Maintains a running repo-root implementation-notes.html file that records how implementation decisions interpret, clarify, or diverge from a spec. Use when the user explicitly asks for implementation notes, maintaining implementation-notes.html, tracking decisions, capturing spec deviations, recording tradeoffs, or keeping running notes while implementing. |
 | [`meeting-notes`](meeting-notes/SKILL.md) | Generate structured meeting notes from agendas, transcripts, rough notes, or meeting summaries. Use when the user asks to create, organize, clean up, or format meeting notes. |
+| [`no-prose`](no-prose/SKILL.md) | Audit agent instructions, replace enforceable rules with checks and test remaining guidance. Adapted from [`backnotprop/pstack`](https://github.com/backnotprop/pstack) for Codex. |
 | [`obsidian-writing`](obsidian-writing/SKILL.md) | Write and maintain notes in the user's local Obsidian vault. Use when a task targets an Obsidian note, daily note, vault task, property, tag, wikilink, or folder. |
 | [`ponytail`](ponytail/SKILL.md) | Runs a terse pre-code minimalism check -- delete, stdlib, native platform, installed dependency, one-liner, then minimum custom code. Use when writing code, planning implementation, reviewing code, reducing code, or when user says ponytail. |
-| [`swarm`](swarm/SKILL.md) | Execute parallel software engineering work and consolidate verified results. Adapted from [`backnotprop/pstack`](https://github.com/backnotprop/pstack) only to match my Pi setup. |
+| [`swarm`](swarm/SKILL.md) | Execute parallel software engineering work and consolidate verified results. Adapted from [`backnotprop/pstack`](https://github.com/backnotprop/pstack) for Codex. |
 | [`writing-tickets`](writing-tickets/SKILL.md) | Draft or refine bugs, feature suggestions, and chores with concise prose and useful visuals. Confirm the draft and destination before publishing. |
 
 ## Deprecated skills
